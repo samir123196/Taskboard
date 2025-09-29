@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: taskboard-ingress
+  namespace: taskboard
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: taskboard.local
+    http:
+      paths:
+      - path: /api/tasks
+        pathType: Prefix
+        backend:
+          service:
+            name: tasks-api
+            port:
+              number: 3000
+      - path: /api/stats
+        pathType: Prefix
+        backend:
+          service:
+            name: stats-api
+            port:
+              number: 8000
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ui
+            port:
+              number: 80

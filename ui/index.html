@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskBoard</title>
+  <!-- Tailwind (CDN build) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: { soft: '0 8px 30px rgba(0,0,0,.06)' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <div class="max-w-3xl mx-auto p-6">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold tracking-tight">TaskBoard</h1>
+      <a href="/" class="text-sm text-gray-500 hover:text-gray-700">refresh</a>
+    </header>
+
+    <!-- Stats -->
+    <section class="mb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm">Total: <span id="statTotal">0</span></span>
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm">Completed: <span id="statDone">0</span></span>
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm">Pending: <span id="statPending">0</span></span>
+      </div>
+    </section>
+
+    <!-- Add Task -->
+    <section class="mb-4">
+      <form id="newTaskForm" class="flex gap-2">
+        <input id="title" class="flex-1 rounded-xl border border-gray-300 px-4 py-3 shadow-soft focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Add a new task…" required />
+        <button class="rounded-xl bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 active:scale-[.98]">Add</button>
+      </form>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex rounded-xl border border-gray-200 overflow-hidden">
+        <button data-filter="all" class="filter-btn px-4 py-2 text-sm bg-white hover:bg-gray-50">All</button>
+        <button data-filter="active" class="filter-btn px-4 py-2 text-sm bg-white hover:bg-gray-50">Active</button>
+        <button data-filter="completed" class="filter-btn px-4 py-2 text-sm bg-white hover:bg-gray-50">Completed</button>
+      </div>
+      <input id="search" class="w-56 rounded-xl border border-gray-300 px-3 py-2 shadow-soft focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Search…" />
+    </section>
+
+    <!-- List -->
+    <ul id="tasks" class="space-y-2"></ul>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 hidden px-4 py-3 bg-gray-900 text-white rounded-xl shadow-soft text-sm"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
